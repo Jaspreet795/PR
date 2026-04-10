@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Situacions Imaginàries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#111009;
+  --paper:#f5f2ea;
+  --paper2:#ede9df;
+  --paper3:#d8d3c6;
+  --red:#c0392b;
+  --muted:#7a7265;
+  --serif:'Instrument Serif',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);overflow-x:hidden}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:999;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 3rem;
+  background:rgba(245,242,234,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s;
+}
+nav.scrolled{border-bottom-color:var(--paper3)}
+.nav-mark{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+.nav-issue{font-family:var(--mono);font-size:.6rem;color:var(--paper3);letter-spacing:.08em}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:grid;grid-template-rows:1fr auto;
+  padding:7rem 3rem 3rem;position:relative;overflow:hidden;
+  border-bottom:1.5px solid var(--ink);
+}
+.hero-top{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:4rem;align-items:end;padding-bottom:3rem;
+}
+.hero-left{display:flex;flex-direction:column;gap:1.5rem;padding-bottom:.5rem}
+.hero-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:.6rem}
+.hero-tag::before{content:'';display:inline-block;width:18px;height:1px;background:var(--red)}
+.hero-desc{font-size:.9rem;color:var(--muted);line-height:1.85;font-weight:300;max-width:260px}
+.hero-stamp{font-family:var(--mono);font-size:.55rem;color:var(--paper);letter-spacing:.1em;padding:.35rem .75rem;background:var(--ink);display:inline-block;align-self:flex-start}
+.hero-h1{font-family:var(--serif);font-size:clamp(4rem,9.5vw,9rem);line-height:.95;font-weight:400;letter-spacing:-.02em}
+.hero-h1 .it{font-style:italic;color:var(--red)}
+.hero-h1 .l2{display:block;padding-left:clamp(2rem,5vw,5rem)}
+.hero-sub{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,2vw,1.45rem);color:var(--muted);margin-top:2rem;max-width:480px;margin-left:auto;line-height:1.55}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--paper3);padding-top:1.5rem;flex-wrap:wrap;gap:1rem}
+.hero-scroll{font-family:var(--mono);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.75rem}
+.arrow-anim{width:28px;height:28px;border:1px solid var(--paper3);border-radius:50%;display:flex;align-items:center;justify-content:center;animation:bob 2.2s ease-in-out infinite;font-size:.75rem}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;padding:.75rem 1.75rem;text-decoration:none;display:inline-block;transition:all .22s;border:1.5px solid var(--ink)}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-fill:hover{background:var(--red);border-color:var(--red)}
+.btn-out{background:transparent;color:var(--ink);border-color:var(--paper3)}
+.btn-out:hover{border-color:var(--ink)}
+
+/* INTRO */
+.intro{display:grid;grid-template-columns:160px 1fr 1fr;border-bottom:1.5px solid var(--ink)}
+.intro-sidebar{border-right:1.5px solid var(--ink);padding:4rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.intro-sidebar-txt{font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}
+.intro-sidebar-n{font-family:var(--serif);font-size:2.5rem;color:var(--paper3);font-style:italic}
+.intro-main{padding:4rem;border-right:1.5px solid var(--ink)}
+.intro-main h2{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.9rem);font-weight:400;line-height:1.15;margin-bottom:2rem}
+.intro-main h2 em{font-style:italic;color:var(--red)}
+.intro-main p{font-size:.95rem;color:var(--muted);line-height:1.9;font-weight:300;margin-bottom:1.1rem}
+.intro-main p strong{color:var(--ink);font-weight:500}
+.intro-side{padding:4rem 3rem}
+.pullquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2vw,1.75rem);line-height:1.4;border-left:3px solid var(--red);padding-left:1.5rem;margin-bottom:2.5rem}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:1.1rem}
+.checklist li{display:grid;grid-template-columns:1.2rem 1fr;gap:.75rem;font-size:.875rem;line-height:1.75;color:var(--muted);font-weight:300}
+.checklist li::before{content:attr(data-n);font-family:var(--mono);font-size:.6rem;color:var(--red);padding-top:.25rem}
+
+/* HOW */
+.how{background:var(--ink);color:var(--paper);border-bottom:1.5px solid var(--paper3)}
+.how-top{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid rgba(255,255,255,.08);padding:4rem;gap:4rem;align-items:end}
+.how-top h2{font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,4.5rem);font-weight:400;line-height:1.05}
+.how-top h2 em{font-style:italic;color:#d4a574}
+.how-top-right{font-size:.9rem;color:rgba(245,242,234,.45);line-height:1.9;font-weight:300}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.how-card{padding:2.5rem;border-right:1px solid rgba(255,255,255,.07);transition:background .3s}
+.how-card:last-child{border-right:none}
+.how-card:hover{background:rgba(255,255,255,.04)}
+.how-n{font-family:var(--serif);font-style:italic;font-size:3.5rem;color:rgba(245,242,234,.08);line-height:1;margin-bottom:1.5rem}
+.how-tag{font-family:var(--mono);font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--paper);background:#d4a574;padding:.2rem .6rem;display:inline-block;margin-bottom:.9rem}
+.how-title{font-family:var(--serif);font-size:1.35rem;margin-bottom:.75rem;font-weight:400}
+.how-text{font-size:.82rem;color:rgba(245,242,234,.45);line-height:1.85;font-weight:300}
+
+/* EXAMPLES */
+.examples-wrap{border-bottom:1.5px solid var(--ink)}
+.ex-header{display:grid;grid-template-columns:1fr auto;align-items:end;padding:4rem;border-bottom:1.5px solid var(--ink);gap:2rem}
+.ex-header h2{font-family:var(--serif);font-size:clamp(1.9rem,4vw,3.8rem);font-weight:400;line-height:1.1}
+.ex-header h2 em{font-style:italic}
+.ex-header-note{font-size:.85rem;color:var(--muted);max-width:260px;text-align:right;line-height:1.75;font-weight:300}
+.ex-grid{display:grid;grid-template-columns:repeat(2,1fr)}
+.ex-card{padding:3rem;border-bottom:1.5px solid var(--ink);border-right:1.5px solid var(--ink);position:relative;overflow:hidden;transition:background .3s}
+.ex-card:nth-child(even){border-right:none}
+.ex-card:nth-last-child(-n+2){border-bottom:none}
+.ex-card:hover{background:var(--paper2)}
+.ex-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.ex-card:hover::after{transform:scaleX(1)}
+.ex-cat{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+.ex-cat::before{content:'';display:inline-block;width:12px;height:1px;background:var(--red)}
+.ex-q{font-family:var(--serif);font-size:clamp(1.1rem,1.8vw,1.55rem);font-weight:400;line-height:1.3;margin-bottom:1.1rem;font-style:italic}
+.ex-why{font-size:.85rem;color:var(--muted);line-height:1.8;font-weight:300}
+.ex-roman{position:absolute;top:2.5rem;right:2.5rem;font-family:var(--serif);font-size:3rem;color:var(--paper3);line-height:1;font-style:italic;pointer-events:none}
+
+/* GENERATOR */
+.gen-section{background:var(--paper2);border-bottom:1.5px solid var(--ink)}
+.gen-inner{display:grid;grid-template-columns:1fr 1.2fr}
+.gen-left{padding:5rem 4rem;border-right:1.5px solid var(--ink)}
+.gen-left h2{font-family:var(--serif);font-size:clamp(1.8rem,3.2vw,3.2rem);font-weight:400;line-height:1.1;margin-bottom:1.25rem}
+.gen-left h2 em{font-style:italic;color:var(--red)}
+.gen-left p{font-size:.9rem;color:var(--muted);line-height:1.85;font-weight:300;margin-bottom:2.5rem;max-width:360px}
+.btn-gen{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:white;border:1.5px solid var(--red);padding:1rem 2rem;cursor:pointer;transition:all .22s;display:inline-flex;align-items:center;gap:.75rem}
+.btn-gen:hover{background:var(--ink);border-color:var(--ink)}
+.btn-gen:active{transform:scale(.97)}
+.spin{display:inline-block;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.btn-gen:hover .spin{transform:rotate(180deg)}
+.gen-count{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.1em;margin-top:1.5rem;opacity:0;transition:opacity .3s}
+.gen-count.show{opacity:1}
+.gen-right{padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center;min-height:400px}
+.gen-empty{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--paper3);line-height:1.65;text-align:center}
+.gen-box{display:none}
+.gen-box.on{display:block}
+.gen-cat{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
+.gen-cat::before{content:'';display:inline-block;width:14px;height:1px;background:var(--red)}
+.gen-q{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.4;margin-bottom:1.5rem;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.gen-q.in{opacity:1;transform:translateY(0)}
+.gen-note{font-size:.85rem;color:var(--muted);line-height:1.8;font-weight:300;opacity:0;transition:opacity .5s .18s}
+.gen-note.in{opacity:1}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid var(--ink)}
+.why-col{padding:4rem 3rem;border-right:1.5px solid var(--ink);transition:background .3s}
+.why-col:last-child{border-right:none}
+.why-col:hover{background:var(--paper2)}
+.why-n{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:var(--red);margin-bottom:1.75rem;display:block}
+.why-title{font-family:var(--serif);font-size:clamp(1.5rem,2.2vw,2rem);font-weight:400;line-height:1.15;margin-bottom:1.1rem}
+.why-title em{font-style:italic}
+.why-text{font-size:.875rem;color:var(--muted);line-height:1.85;font-weight:300}
+.why-text strong{color:var(--ink);font-weight:500}
+
+/* FOOTER */
+footer{display:grid;grid-template-columns:1fr 1fr}
+.foot-left{padding:4rem;border-right:1.5px solid var(--ink)}
+.foot-logo{font-family:var(--serif);font-style:italic;font-size:2.2rem;margin-bottom:.9rem}
+.foot-tagline{font-size:.875rem;color:var(--muted);line-height:1.75;font-weight:300;max-width:320px;margin-bottom:2rem}
+.foot-right{padding:4rem;display:flex;flex-direction:column;justify-content:space-between}
+.foot-nav{display:flex;flex-direction:column;gap:.7rem}
+.foot-nav a{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;width:fit-content}
+.foot-nav a:hover{color:var(--ink)}
+.foot-copy{font-family:var(--mono);font-size:.55rem;color:var(--paper3);letter-spacing:.08em}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.sr.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links a:not(:last-child){display:none}
+  .nav-issue{display:none}
+  .hero{padding:5.5rem 1.5rem 2.5rem}
+  .hero-top{grid-template-columns:1fr;gap:2rem}
+  .hero-left{display:none}
+  .intro{grid-template-columns:1fr}
+  .intro-sidebar{display:none}
+  .intro-main{padding:3rem 1.5rem;border-right:none;border-bottom:1.5px solid var(--ink)}
+  .intro-side{padding:3rem 1.5rem}
+  .how-top{grid-template-columns:1fr;padding:3rem 1.5rem}
+  .how-grid{grid-template-columns:1fr 1fr}
+  .how-card{border-bottom:1px solid rgba(255,255,255,.07)}
+  .ex-header{padding:3rem 1.5rem;grid-template-columns:1fr}
+  .ex-header-note{text-align:left;max-width:100%}
+  .ex-grid{grid-template-columns:1fr}
+  .ex-card{border-right:none}
+  .ex-card:nth-last-child(-n+2){border-bottom:1.5px solid var(--ink)}
+  .ex-card:last-child{border-bottom:none}
+  .gen-inner{grid-template-columns:1fr}
+  .gen-left{padding:3rem 1.5rem;border-right:none;border-bottom:1.5px solid var(--ink)}
+  .gen-right{padding:3rem 1.5rem;min-height:280px}
+  .why-grid{grid-template-columns:1fr}
+  .why-col{border-right:none;border-bottom:1.5px solid var(--ink)}
+  .why-col:last-child{border-bottom:none}
+  footer{grid-template-columns:1fr}
+  .foot-left{border-right:none;border-bottom:1.5px solid var(--ink);padding:3rem 1.5rem}
+  .foot-right{padding:3rem 1.5rem}
+}
+@media(max-width:600px){
+  .how-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="nav-mark">S. Imaginàries</span>
+  <div class="nav-links">
+    <a href="#intro">Concepte</a>
+    <a href="#exemples">Exemples</a>
+    <a href="#generador">Generador</a>
+  </div>
+  <span class="nav-issue">Vol. I &mdash; 2025</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inici">
+  <div class="hero-top">
+    <div class="hero-left sr">
+      <div class="hero-tag">Pensament creatiu</div>
+      <p class="hero-desc">Una exploració de com les preguntes impossibles ens ensenyen coses molt reals sobre nosaltres mateixos.</p>
+      <span class="hero-stamp">Projecte No.01 — 2025</span>
+    </div>
+    <div class="sr d1">
+      <h1 class="hero-h1">
+        Situacions<span class="l2"><span class="it">Imaginàries</span></span>
+      </h1>
+      <p class="hero-sub">Perquè de vegades per entendre el que és real, primer cal imaginar el que no ho és.</p>
+    </div>
+  </div>
+  <div class="hero-bottom sr d2">
+    <div class="hero-scroll">
+      <div class="arrow-anim">↓</div>
+      Desplaça't per descobrir
+    </div>
+    <div class="hero-cta">
+      <a href="#exemples" class="btn btn-fill">Veure exemples</a>
+      <a href="#generador" class="btn btn-out">Genera'n una</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro">
+    <div class="intro-sidebar">
+      <span class="intro-sidebar-txt">Secció primera &mdash; Concepte</span>
+      <span class="intro-sidebar-n">01</span>
+    </div>
+    <div class="intro-main sr">
+      <h2>Què és, exactament,<br>una situació <em>imaginària?</em></h2>
+      <p>No és un joc. No és un exercici de classe. És una pregunta disfressada d'impossible que t'obliga a revelar alguna cosa sobre tu sense que te n'adonis gaire.</p>
+      <p>"I si fossis invisible?" sembla simple. Però la resposta diu <strong>molt</strong> de com et relaciones amb el poder, la privacitat i la llibertat. Sense pressió, sense judici, la ment respon amb la veritat.</p>
+      <p>Les situacions imaginàries existeixen a la intersecció del joc mental i la reflexió profunda. Són eines. I com qualsevol eina, el resultat depèn de com les fas servir.</p>
+    </div>
+    <div class="intro-side sr d1">
+      <blockquote class="pullquote">"La imaginació no és un luxe. És el mecanisme amb el qual el cervell assaja decisions reals en entorns ficticis."</blockquote>
+      <ul class="checklist">
+        <li data-n="→">Activen el pensament fora de les limitacions de la rutina quotidiana.</li>
+        <li data-n="→">Revelen valors i prioritats que en situacions normals queden amagats.</li>
+        <li data-n="→">Permeten practicar decisions difícils sense conseqüències reals.</li>
+        <li data-n="→">Generen empatia: entrar en una altra perspectiva, ni que sigui inventada.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="com-funciona">
+  <div class="how">
+    <div class="how-top sr">
+      <h2>Com funcionen<br>a la <em>pràctica?</em></h2>
+      <p class="how-top-right">No cal cap context especial. Funcionen a classe, en una conversa, sol o en grup. El que sí que cal és una mica de silenci i la disposició a respondre amb honestedat.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-card sr"><div class="how-n">01</div><div class="how-tag">Entrada</div><h3 class="how-title">El plantejament</h3><p class="how-text">Comença amb un "i si..." que trenca les regles del món real. No té solució correcta. Té respostes que diuen coses sobre qui les dona.</p></div>
+      <div class="how-card sr d1"><div class="how-n">02</div><div class="how-tag">Procés</div><h3 class="how-title">La immersió</h3><p class="how-text">El truc és acceptar les regles de l'escenari. El cervell respon diferent quan creu que la situació és real, encara que sàpiga que no ho és.</p></div>
+      <div class="how-card sr d2"><div class="how-n">03</div><div class="how-tag">Resultat</div><h3 class="how-title">La resposta</h3><p class="how-text">La resposta és el que menys importa. El que importa és per quins motius has respost el que has respost. Aquí és on comença la reflexió útil.</p></div>
+      <div class="how-card sr d3"><div class="how-n">04</div><div class="how-tag">Aplicació</div><h3 class="how-title">La transferència</h3><p class="how-text">Les conclusions d'un escenari fictici es poden traslladar al món real. Un bon "i si..." pot canviar com veus una situació concreta de la teva vida.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXAMPLES -->
+<section id="exemples">
+  <div class="examples-wrap">
+    <div class="ex-header sr">
+      <h2>Sis exemples que<br>fan <em>aturar i pensar</em></h2>
+      <p class="ex-header-note">No estan aquí per tenir resposta. Estan per fer-te conscient de com penses quan creus que ningú et jutja.</p>
+    </div>
+    <div class="ex-grid">
+
+      <div class="ex-card sr">
+        <span class="ex-roman">I</span>
+        <div class="ex-cat">Poder i moral</div>
+        <h3 class="ex-q">"Descobreixes que pots llegir la ment de qualsevol persona durant exactament un minut. Ho fas?"</h3>
+        <p class="ex-why">No és una pregunta sobre superpoders. És sobre si creus que tens dret a saber el que els altres pensen de tu, i si podries suportar la resposta.</p>
+      </div>
+
+      <div class="ex-card sr d1">
+        <span class="ex-roman">II</span>
+        <div class="ex-cat">Temps i identitat</div>
+        <h3 class="ex-q">"Pots enviar un missatge de text al teu jo de fa cinc anys. Tens 160 caràcters. Què li dius?"</h3>
+        <p class="ex-why">La limitació de caràcters t'obliga a triar. I el que tries revela el que consideres més important de tot el que has après. Impossible de respondre sense revelar-te.</p>
+      </div>
+
+      <div class="ex-card sr">
+        <span class="ex-roman">III</span>
+        <div class="ex-cat">Responsabilitat col·lectiva</div>
+        <h3 class="ex-q">"Ets l'única persona que sap que una catàstrofe passarà d'aquí a deu anys. Però ningú et creurà. Què fas amb la teva vida?"</h3>
+        <p class="ex-why">Posa a prova la persistència i fins a quin punt vivim per als altres o per a nosaltres mateixos. Incòmoda de respondre honestament.</p>
+      </div>
+
+      <div class="ex-card sr d1">
+        <span class="ex-roman">IV</span>
+        <div class="ex-cat">Llibertat i por</div>
+        <h3 class="ex-q">"T'ofereixen viure una vida completament diferent: nou nom, nova família, nou país. La teva vida actual s'esborra. Ho acceptes?"</h3>
+        <p class="ex-why">El que t'impedeix dir sí o no és exactament el que més valores de la teva vida. I de vegades la resposta sorprèn a qui la dona.</p>
+      </div>
+
+      <div class="ex-card sr">
+        <span class="ex-roman">V</span>
+        <div class="ex-cat">Decisió impossible</div>
+        <h3 class="ex-q">"Pots salvar cent desconeguts o una persona que estimes. Tens deu segons per decidir."</h3>
+        <p class="ex-why">El límit de temps és el que ho canvia tot. Sense temps per raonar, apareix l'instint. I l'instint, per bé o per mal, sempre diu la veritat.</p>
+      </div>
+
+      <div class="ex-card sr d1">
+        <span class="ex-roman">VI</span>
+        <div class="ex-cat">Autenticitat</div>
+        <h3 class="ex-q">"Si des de demà tothom pogués veure exactament el que penses en temps real, canviaries alguna cosa del que fas avui?"</h3>
+        <p class="ex-why">Si la resposta és sí, la pregunta real és: per qué no ho canvies ara? La bretxa entre qui som i qui seríem si ens veiessin és on viu la identitat autèntica.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section id="generador">
+  <div class="gen-section">
+    <div class="gen-inner">
+      <div class="gen-left sr">
+        <h2>La teva situació,<br><em>ara mateix</em></h2>
+        <p>Cada cop que prems el botó apareix una situació diferent. No les guardis per després. Respon la primera cosa que et passi pel cap. Aquella, normalment, és la resposta real.</p>
+        <button class="btn-gen" id="genBtn">
+          <span class="spin">&#8635;</span>
+          Nova situació
+        </button>
+        <div class="gen-count" id="genCount"></div>
+      </div>
+      <div class="gen-right" id="genRight">
+        <p class="gen-empty" id="genEmpty">Prem el botó i deixa<br>que la pregunta et sorprengui.</p>
+        <div class="gen-box" id="genBox">
+          <div class="gen-cat" id="genCat"></div>
+          <p class="gen-q" id="genQ"></p>
+          <p class="gen-note" id="genNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="per-que">
+  <div class="why-grid">
+    <div class="why-col sr">
+      <span class="why-n">Benefici 01</span>
+      <h3 class="why-title">Creativitat <em>real</em></h3>
+      <p class="why-text">Les restriccions de la realitat limiten el pensament. Quan el cervell opera sense elles, genera connexions que d'altra manera no apareixerien mai. <strong>No es tracta d'inventar coses.</strong> Es tracta d'entrenar la ment per trobar camins no evidents davant de problemes reals.</p>
+    </div>
+    <div class="why-col sr d1">
+      <span class="why-n">Benefici 02</span>
+      <h3 class="why-title">Empatia <em>profunda</em></h3>
+      <p class="why-text">Posar-te en una situació aliena a la teva experiència és la forma més directa de comprendre com pensen els altres. <strong>No cal haver viscut alguna cosa</strong> per entendre-la si t'has imaginat dins d'ella amb prou intensitat.</p>
+    </div>
+    <div class="why-col sr d2">
+      <span class="why-n">Benefici 03</span>
+      <h3 class="why-title">Millors <em>decisions</em></h3>
+      <p class="why-text">Cada decisió imaginada és un assaig per a decisions reals. El cervell no distingeix gaire bé entre l'experiència viscuda i la fortament imaginada. <strong>Practicar decisions</strong> en entorns ficticis redueix el cost emocional de decidir quan importa de veritat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-left">
+    <div class="foot-logo">Situacions Imaginàries</div>
+    <p class="foot-tagline">Un projecte sobre pensament creatiu, presa de decisions i la distància entre qui som i qui seríem en un altre món possible.</p>
+    <a href="#generador" class="btn btn-fill">Genera una situació</a>
+  </div>
+  <div class="foot-right">
+    <nav class="foot-nav">
+      <a href="#intro">01 &mdash; Concepte</a>
+      <a href="#com-funciona">02 &mdash; Com funciona</a>
+      <a href="#exemples">03 &mdash; Exemples</a>
+      <a href="#generador">04 &mdash; Generador</a>
+      <a href="#per-que">05 &mdash; Per què importa</a>
+    </nav>
+    <span class="foot-copy">&copy; 2026 &mdash; Situacions Imaginàries. Projecte educatiu.</span>
+  </div>
+</footer>
+
+<script>
+const pool = [
+  {cat:"Identitat",q:"Si demà et despertes sense records de qui ets, però amb totes les teves habilitats intactes, com reconstruiries la teva identitat?",note:"El que tries aprendre primer sobre tu mateix diu molt de quin aspecte de la teva vida consideres més fonamental."},
+  {cat:"Poder i límits",q:"Et donen la capacitat de fer que una persona canviï completament d'opinió sobre un tema. Però només pots usar-la una vegada. Sobre qui? Per a quin tema?",note:"La tria revela en quin canvi creus que tindria més impacte real al món."},
+  {cat:"Temps",q:"Pots reviure un dia de la teva vida exactament com va ser, o viure un dia completament inventat però perfecte. Quin tries?",note:"Nostalgia contra utopia. Quin dels dos diria que guanya en tu?"},
+  {cat:"Connexió humana",q:"Durant un any, pots tenir contacte físic amb el món però cap interacció amb persones. Ni digital. Ho acceptes a canvi d'alguna cosa que desitges molt?",note:"Depèn de quant necessitem els altres per sentir-nos nosaltres mateixos."},
+  {cat:"Responsabilitat",q:"Descobreixes que una decisió que vas prendre fa anys va afectar negativament la vida d'algú que ni coneixes. Pots reparar-ho, però implica reconèixer-ho públicament.",note:"La tensió entre la comoditat personal i la responsabilitat moral quan ningú t'obliga."},
+  {cat:"Veritat",q:"Durant 24 hores, no pots mentir. Ni per cortesia, ni per silenci. Has de dir el que penses. Com canvia el teu dia?",note:"La pregunta real: quantes de les coses que fas quotidianament depenen de no dir la veritat."},
+  {cat:"Llegat",q:"Pots ser recordat per una sola cosa quan ja no siguis aquí. Pots triar-la tu. Però has de dedicar la resta de la teva vida a aconseguir-ho. Quin seria el teu llegat?",note:"La dificultat no és triar la cosa. És descobrir si estàs disposat a renunciar a la resta per ella."},
+  {cat:"Justícia",q:"Saps que una persona innocent serà condemnada per un crim. Pots evitar-ho, però implica revelar alguna cosa que destruiria la vida d'una altra persona culpable d'altres coses.",note:"Quan la justícia i la llei apunten en direccions oposades, on et col·loques tu?"},
+  {cat:"Existència",q:"Et diuen que la teva vida fins avui ha estat real, però que a partir de demà pots triar continuar en aquest món o en una versió simulada perfecta. Sense dolor, sense pèrdues. Ho tries?",note:"Comoditat contra autenticitat. Quin preu li poses a la realitat?"},
+  {cat:"Creació",q:"Pots crear alguna cosa que influirà profundament en milions de persones, però mai podràs revelar que ets l'autor. Igualment ho fas?",note:"Si la resposta és no, preguntat si creem per als altres o per al reconeixement."},
+  {cat:"Confiança",q:"Descobreixes que la persona en qui més confies t'ha dit la meitat de la veritat durant anys, amb bona intenció. Li preguntes? O prefereixes no saber-ho?",note:"La comoditat de la ignorància contra la claredat incòmoda. No hi ha resposta objectivament correcta."},
+  {cat:"Elecció",q:"Pots canviar una sola cosa del teu passat, però no saps quin efecte tindrà en el teu present. Ho canviaries de totes formes?",note:"Revela si creus que el teu present és resultat de les teves decisions o simplement de la sort."},
+  {cat:"Futur",q:"Pots veure el títol del diari del dia del teu últim dia. Sense data. Sense context. Vols saber-lo?",note:"No és una pregunta sobre la mort. És una pregunta sobre si prefereixes la incertesa o la preparació."},
+  {cat:"Comunitat",q:"El món es reorganitza en comunitats de 200 persones. Ningú pot sortir-ne. Pots triar la teva o acceptar la que et toca per sorteig. Quin tries?",note:"El que tries i per quin motiu revela en qui confies quan tot el que queda és la gent."},
+  {cat:"Intimitat",q:"Durant un any, no pots parlar ni escriure sobre tu mateix. No pots dir 'jo penso', 'jo sento', 'a mi m'agrada'. Com et relaciones amb els altres?",note:"Quant ocupa el 'jo' en les teves converses? Quanta cosa diem sobre nosaltres sense adonar-nos-en?"}
+];
+
+let used = new Set(), total = 0;
+
+function next() {
+  if (used.size >= pool.length) used.clear();
+  let i;
+  do { i = Math.floor(Math.random() * pool.length); } while (used.has(i));
+  used.add(i); total++;
+  return pool[i];
+}
+
+const btn = document.getElementById('genBtn');
+const empty = document.getElementById('genEmpty');
+const box = document.getElementById('genBox');
+const catEl = document.getElementById('genCat');
+const qEl = document.getElementById('genQ');
+const noteEl = document.getElementById('genNote');
+const countEl = document.getElementById('genCount');
+
+btn.addEventListener('click', () => {
+  qEl.classList.remove('in');
+  noteEl.classList.remove('in');
+  setTimeout(() => {
+    const s = next();
+    catEl.textContent = s.cat;
+    qEl.textContent = '\u201C' + s.q + '\u201D';
+    noteEl.textContent = s.note;
+    empty.style.display = 'none';
+    box.classList.add('on');
+    countEl.textContent = total + ' situaci\u00F3' + (total !== 1 ? 'ns generades' : ' generada') + ' \u00B7 ' + (pool.length - used.size) + ' restants';
+    countEl.classList.add('show');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      qEl.classList.add('in');
+      noteEl.classList.add('in');
+    }));
+  }, 240);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, {threshold: 0.1, rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+
+// Nav border on scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+}, {passive: true});
+</script>
+</body>
+</html>
